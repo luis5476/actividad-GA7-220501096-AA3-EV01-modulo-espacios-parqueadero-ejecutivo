@@ -1,6 +1,7 @@
 package com.parqueadero.parqueadero.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "espacios")
@@ -11,28 +12,45 @@ public class Espacio {
     @Column(name = "id_espacio")
     private Integer idEspacio;
 
-    private String numero;
+    // 🔥 SOLO PLACA
+    @NotBlank(message = "La placa es obligatoria")
+    @Size(max = 10, message = "Máximo 10 caracteres")
+    private String placa;
+
+    @NotBlank(message = "El tipo es obligatorio")
+    @Pattern(regexp = "automovil|motocicleta|camion",
+            message = "Tipo inválido (automovil, motocicleta, camion)")
     private String tipo;
+
+    @NotBlank(message = "La zona es obligatoria")
+    @Pattern(regexp = "norte|sur|centro",
+            message = "Zona inválida (norte, sur, centro)")
     private String zona;
 
+    @NotBlank(message = "El estado es obligatorio")
+    @Pattern(regexp = "vacio|ocupado|mantenimiento",
+            message = "Estado inválido (vacio, ocupado, mantenimiento)")
     private String estado;
 
     private boolean preferencial;
     private boolean disponible;
 
-    public Espacio() {
-    }
+    public Espacio() {}
 
     public Integer getIdEspacio() {
         return idEspacio;
     }
 
-    public String getNumero() {
-        return numero;
+    public void setIdEspacio(Integer idEspacio) {
+        this.idEspacio = idEspacio;
     }
 
-    public void setNumero(String numero) {
-        this.numero = numero;
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
     }
 
     public String getTipo() {

@@ -1,7 +1,7 @@
 package com.parqueadero.parqueadero.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import com.parqueadero.parqueadero.entity.Espacio;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface EspacioRepository extends JpaRepository<Espacio, Long> {
+public interface EspacioRepository extends JpaRepository<Espacio, Integer> {
 }
